@@ -1,0 +1,44 @@
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: civicpulse-api
+  annotations:
+    run.googleapis.com/ingress: internal-and-cloud-load-balancing
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/minScale: "1"
+        autoscaling.knative.dev/maxScale: "10"
+        run.googleapis.com/cloudsql-instances: PROJECT:REGION:civicpulse-postgres
+    spec:
+      serviceAccountName: civicpulse-api@PROJECT.iam.gserviceaccount.com
+      containers:
+        - image: REGION-docker.pkg.dev/PROJECT/civicpulse/api:TAG
+          ports:
+            - containerPort: 8000
+          env:
+            - name: APP_ENVIRONMENT
+              value: production
+            - name: AUTH_REQUIRED
+              value: "true"
+            - name: AUTO_CREATE_SCHEMA
+              value: "false"
+            - name: AI_PROVIDER
+              value: google
+            - name: EMBEDDING_PROVIDER
+              value: google
+            - name: TRANSLATION_PROVIDER
+              value: google
+            - name: SPEECH_TO_TEXT_PROVIDER
+              value: google
+            - name: GOOGLE_GENAI_USE_VERTEX
+              value: "true"
+            - name: GOOGLE_CLOUD_PROJECT
+              value: PROJECT
+            - name: GOOGLE_CLOUD_LOCATION
+              value: REGION
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi

@@ -1,0 +1,34 @@
+{
+  "expo": {
+    "name": "CivicPulse",
+    "slug": "civicpulse",
+    "scheme": "civicpulse",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-asset"
+    ],
+    "android": {
+      "package": "org.civicpulse.mobile",
+      "permissions": [
+        "RECORD_AUDIO",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ]
+    },
+    "ios": {
+      "bundleIdentifier": "org.civicpulse.mobile",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "CivicPulse uses your location to identify the development issue area.",
+        "NSMicrophoneUsageDescription": "CivicPulse uses your microphone to record your voice report.",
+        "NSCameraUsageDescription": "CivicPulse uses the camera to attach evidence to your report."
+      }
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

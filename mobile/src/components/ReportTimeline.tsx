@@ -1,0 +1,7 @@
+import { StyleSheet, Text, View } from 'react-native';
+import { colors, spacing } from '@/constants/theme';
+import type { RequestStatus } from '@/types';
+const stages = [{ key: 'received', label: 'Submitted' }, { key: 'processing', label: 'Processing' }, { key: 'location_resolved', label: 'Location verified' }, { key: 'classified', label: 'Issue classified' }, { key: 'aggregated', label: 'Added to development analysis' }, { key: 'completed', label: 'Reviewed' }];
+const order: RequestStatus[] = ['received', 'validated', 'processing', 'language_detected', 'transcribed', 'translated', 'classified', 'location_resolved', 'embedded', 'deduplicated', 'processed', 'enriched', 'aggregated', 'completed'];
+export function ReportTimeline({ status }: { status: RequestStatus }) { const index = order.indexOf(status); return <View>{stages.map((stage) => { const complete = index >= order.indexOf(stage.key as RequestStatus); return <View key={stage.key} style={styles.row}><View style={[styles.dot, complete && styles.complete]} /><Text style={[styles.text, complete && styles.completeText]}>{stage.label}</Text></View>; })}</View>; }
+const styles = StyleSheet.create({ row: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 38 }, dot: { height: 14, width: 14, borderRadius: 7, borderWidth: 2, borderColor: colors.border }, complete: { backgroundColor: colors.teal, borderColor: colors.teal }, text: { color: colors.muted, fontSize: 16 }, completeText: { color: colors.text, fontWeight: '600' } });

@@ -1,0 +1,10 @@
+import { useState } from 'react';
+import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Link, router } from 'expo-router';
+import { Field, PrimaryButton, Screen } from '@/components/ui';
+import { authApi } from '@/api/auth';
+import { useAuthStore } from '@/store/authStore';
+import { colors, spacing } from '@/constants/theme';
+import { useT } from '@/i18n';
+export default function Login() { const { t } = useT(); const [email, setEmail] = useState(''); const [password, setPassword] = useState(''); const [loading, setLoading] = useState(false); const setSession = useAuthStore((state) => state.setSession); const submit = async () => { if (!email.includes('@') || password.length < 8) return Alert.alert('Check your details', 'Enter a valid email and an 8-character password.'); setLoading(true); try { await setSession(await authApi.login({ email, password })); router.replace('/(tabs)/home'); } catch (error) { Alert.alert('We could not sign you in', error instanceof Error ? error.message : 'Please try again.'); } finally { setLoading(false); } }; return <Screen><View style={styles.content}><Text style={styles.title}>{t('signIn')}</Text><Text style={styles.copy}>Use your CivicPulse account to track your reports.</Text><Field label={t('email')} value={email} onChangeText={setEmail} keyboardType="email-address" autoCapitalize="none" /><Field label={t('password')} value={password} onChangeText={setPassword} secureTextEntry /><PrimaryButton label={t('signIn')} onPress={submit} loading={loading} /><Text style={styles.footer}>{t('noAccount')} <Link href="/(auth)/register" style={styles.link}>{t('register')}</Link></Text></View></Screen>; }
+const styles = StyleSheet.create({ content: { flex: 1, justifyContent: 'center' }, title: { color: colors.navy, fontSize: 30, fontWeight: '800' }, copy: { color: colors.muted, fontSize: 16, marginTop: spacing.sm, marginBottom: spacing.xl }, footer: { color: colors.muted, marginTop: spacing.md, textAlign: 'center' }, link: { color: colors.navy, fontWeight: '700' } });

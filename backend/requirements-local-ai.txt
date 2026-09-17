@@ -1,0 +1,6 @@
+# Optional, free local model runtimes. Install these only when enabling the
+# matching provider; model weights are intentionally not downloaded at startup.
+sentence-transformers>=3.0.0,<4.0
+faster-whisper>=1.1.0,<2.0
+transformers>=4.45.0,<5.0
+torch>=2.4.0

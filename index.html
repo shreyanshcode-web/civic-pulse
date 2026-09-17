@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="civicpulse-api-base" content="/api/v1" />
+    <title>CivicPulse AI — Development Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#">
+          <span class="brand-mark"><i></i><i></i><i></i></span>
+          <span>CivicPulse<span class="brand-ai">AI</span></span>
+        </a>
+        <p class="workspace-label">NATIONAL WORKSPACE</p>
+        <nav class="nav">
+          <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+          <a class="nav-item" href="#map"><span>◉</span> Priority map <b>12</b></a>
+          <a class="nav-item" href="#requests"><span>⌁</span> Citizen signals</a>
+          <a class="nav-item" href="#projects"><span>□</span> Project pipeline</a>
+          <a class="nav-item" href="#simulator"><span>◌</span> Policy simulator</a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="pilot-card">
+            <span class="eyebrow">ACTIVE PILOT</span>
+            <strong id="pilotRegion">India · 24 districts</strong>
+            <span id="lastSynced">Last synced 4 mins ago</span>
+          </div>
+          <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
+          <div class="user"><span class="avatar">AS</span><div><strong>A. Sharma</strong><small>Policy analyst</small></div><span class="more">•••</span></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="breadcrumbs"><span>India</span><i>/</i><strong>National overview</strong></div>
+          <div class="header-actions">
+            <span class="connection-status checking" id="connectionStatus" role="status" aria-live="polite"><i></i><span>Checking data…</span></span>
+            <button class="signal-button" id="openSignalForm" type="button">Share a signal</button>
+            <button class="icon-button" aria-label="Notifications">♧<em></em></button><button class="help-button">? <span>Help centre</span></button>
+          </div>
+        </header>
+
+        <section class="content" id="overview">
+          <div class="page-heading">
+            <div><p class="eyebrow teal">DEVELOPMENT INTELLIGENCE · SEPTEMBER 2025</p><h1>Where does India need<br /><em>attention</em> today?</h1><p class="subtitle">Citizen voices, public data and delivery context—made actionable.</p></div>
+            <button class="date-control">01 Sep — 30 Sep 2025 <span>⌄</span></button>
+          </div>
+
+          <section class="stat-grid" aria-label="Key indicators">
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon coral">⌁</span><span class="trend up">↑ 12.4%</span></div><strong>48,392</strong><p>Citizen signals received</p><small>vs. previous 30 days</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon gold">◎</span><span class="trend up">↑ 8</span></div><strong>12</strong><p>Critical priority areas</p><small>3 need immediate review</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon lavender">◒</span><span class="trend neutral">92.6%</span></div><strong>8.6M</strong><p>People potentially affected</p><small>across 24 pilot districts</small></article>
+            <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">◈</span><span class="trend up">↑ 4.1%</span></div><strong>84</strong><p>Priority score average</p><small>for top 20 recommendations</small></article>
+          </section>
+
+          <section class="map-panel" id="map">
+            <div class="panel-header"><div><p class="eyebrow">NATIONAL DEVELOPMENT MAP</p><h2>Priority signals across India</h2></div><div class="map-controls"><button class="select-control" id="sectorFilter">All sectors <span>⌄</span></button><button class="map-expand" aria-label="Expand map">⛶</button></div></div>
+            <div class="map-body">
+              <div class="india-map" role="img" aria-label="India development priority heat map">
+                <svg viewBox="0 0 610 420" aria-hidden="true">
+                  <path class="india-outline" d="M297 31l35 23 24-6 23 25-10 29 33 20-8 36-27 15 8 42-31 25 3 43-26 18-6 45-23 6-7-38-17-24-6-37-21-19-7-35-29-31 12-46 23-22 8-39 30-24 4-27z" />
+                  <path class="border" d="M247 113l36 25 36-4 16 31-12 31 20 26-23 32 3 46"/><path class="border" d="M198 182l47 7 18 29-11 45 14 38"/><path class="border" d="M326 82l-8 52 36 35 13 42"/><path class="border" d="M265 137l-2 81 57 36"/>
+                </svg>
+                <span class="map-label north">JAMMU &amp; KASHMIR</span><span class="map-label west">RAJASTHAN</span><span class="map-label east">WEST BENGAL</span><span class="map-label south">TAMIL NADU</span>
+                <button class="hotspot critical" style="--x:48%;--y:33%" data-name="Bahraich, Uttar Pradesh" data-score="94" data-sector="Water"><i></i><span>94</span></button>
+                <button class="hotspot high" style="--x:33%;--y:47%" data-name="Barmer, Rajasthan" data-score="88" data-sector="Roads"><i></i><span>88</span></button>
+                <button class="hotspot critical" style="--x:58%;--y:56%" data-name="Kalahandi, Odisha" data-score="91" data-sector="Healthcare"><i></i><span>91</span></button>
+                <button class="hotspot emerging" style="--x:42%;--y:69%" data-name="Nandurbar, Maharashtra" data-score="76" data-sector="Education"><i></i><span>76</span></button>
+                <button class="hotspot high" style="--x:62%;--y:75%" data-name="Raichur, Karnataka" data-score="84" data-sector="Water"><i></i><span>84</span></button>
+                <button class="hotspot emerging" style="--x:52%;--y:86%" data-name="Ramanathapuram, Tamil Nadu" data-score="72" data-sector="Roads"><i></i><span>72</span></button>
+                <div class="map-tip"><span class="pulse-dot"></span><div><small id="tipSector">WATER · PRIORITY 94</small><strong id="tipName">Bahraich, Uttar Pradesh</strong><p id="tipText">3,821 signals · 127,400 people affected</p></div><button id="tipOpen" aria-label="Open recommendation">→</button></div>
+                <div class="map-zoom"><button>+</button><button>−</button></div>
+                <div class="map-legend"><span><i class="l-critical"></i> Critical</span><span><i class="l-high"></i> High</span><span><i class="l-emerging"></i> Emerging</span><span><i class="l-served"></i> Adequately served</span></div>
+              </div>
+              <aside class="map-side">
+                <div class="side-heading"><div><p class="eyebrow">REQUIRES ATTENTION</p><h3>Top priority areas</h3></div><button class="dots">•••</button></div>
+                <div class="priority-list">
+                  <button class="priority-row selected" data-area="Bahraich"><span class="rank">01</span><span class="sector-dot water"></span><span class="area"><strong>Bahraich</strong><small>Uttar Pradesh · Water</small></span><span class="score">94<small>/100</small></span></button>
+                  <button class="priority-row" data-area="Kalahandi"><span class="rank">02</span><span class="sector-dot health"></span><span class="area"><strong>Kalahandi</strong><small>Odisha · Healthcare</small></span><span class="score">91<small>/100</small></span></button>
+                  <button class="priority-row" data-area="Barmer"><span class="rank">03</span><span class="sector-dot roads"></span><span class="area"><strong>Barmer</strong><small>Rajasthan · Roads</small></span><span class="score">88<small>/100</small></span></button>
+                  <button class="priority-row" data-area="Raichur"><span class="rank">04</span><span class="sector-dot water"></span><span class="area"><strong>Raichur</strong><small>Karnataka · Water</small></span><span class="score">84<small>/100</small></span></button>
+                </div>
+                <button class="view-all">View all 12 priority areas <span>→</span></button>
+              </aside>
+            </div>
+          </section>
+
+          <section class="lower-grid">
+            <article class="recommendation" id="projects"><div class="rec-header"><div><p class="eyebrow coral-text">RECOMMENDED NEXT</p><h2>Bahraich water network</h2><p>Uttar Pradesh · 37 villages</p></div><span class="priority-pill"><i></i> Priority #1</span></div><div class="impact-data"><div><strong>74,000</strong><span>expected beneficiaries</span></div><div><strong>₹42 Cr</strong><span>estimated investment</span></div><div><strong>93%</strong><span>confidence level</span></div></div><div class="reason"><span class="sparkle">✦</span><p>High demand, a severe service gap and low investment overlap make this the highest-impact water intervention available.</p></div><button class="outline-button" id="explainButton">Explain this recommendation <span>→</span></button></article>
+            <article class="signal-card" id="requests"><div class="side-heading"><div><p class="eyebrow">CITIZEN SIGNALS</p><h2>What people are saying</h2></div><button class="dots">•••</button></div><div class="signal-total"><strong>48,392</strong><span>signals this month <b>↑ 12.4%</b></span></div><div class="bar-list"><div><div><span><i class="bar-dot roads"></i>Roads</span><strong>31%</strong></div><span class="bar"><i style="width:31%"></i></span></div><div><div><span><i class="bar-dot water"></i>Water &amp; sanitation</span><strong>27%</strong></div><span class="bar"><i style="width:27%"></i></span></div><div><div><span><i class="bar-dot health"></i>Healthcare</span><strong>19%</strong></div><span class="bar"><i style="width:19%"></i></span></div><div><div><span><i class="bar-dot education"></i>Education</span><strong>14%</strong></div><span class="bar"><i style="width:14%"></i></span></div></div><div class="language-row"><span>LANGUAGE COVERAGE</span><div><i>हि</i><i>EN</i><i>বা</i><i>த</i><b>+8</b></div></div></article>
+          </section>
+
+          <section class="simulator" id="simulator"><div class="sim-copy"><p class="eyebrow teal">WHAT-IF POLICY SIMULATOR</p><h2>Make every rupee<br />reach <em>further.</em></h2><p>Test investment scenarios against live demand, equity and expected development impact.</p><button class="dark-button" id="openSimulator">Explore the simulator <span>→</span></button></div><div class="allocation-card"><div class="allocation-head"><span>PROPOSED ALLOCATION</span><strong id="allocationBudget">₹500 Cr</strong></div><div class="allocation-bars"><div><span>Water</span><i><b class="water-fill" style="width:46%"></b></i><strong class="water-value">₹230 Cr</strong></div><div><span>Education</span><i><b class="education-fill" style="width:30%"></b></i><strong class="education-value">₹150 Cr</strong></div><div><span>Roads</span><i><b class="roads-fill" style="width:16%"></b></i><strong class="roads-value">₹80 Cr</strong></div><div><span>Healthcare</span><i><b class="health-fill" style="width:8%"></b></i><strong class="health-value">₹40 Cr</strong></div></div><div class="allocation-result"><span>EXPECTED IMPACT SCORE</span><strong>89 <small>/100</small></strong><b>↑ 16% vs. equal allocation</b></div></div></section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="explanationDialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow coral-text">TRANSPARENT PRIORITY EXPLANATION</p><h2>Why Bahraich water network?</h2><p class="dialog-intro">The project ranks first because urgent citizen demand aligns with a large service gap and little planned public investment.</p><div class="score-breakdown"><div><span>Demand intensity</span><b><i style="width:94%"></i></b><strong>94</strong></div><div><span>Infrastructure gap</span><b><i style="width:89%"></i></b><strong>89</strong></div><div><span>Expected impact</span><b><i style="width:91%"></i></b><strong>91</strong></div><div><span>Equity factor</span><b><i style="width:86%"></i></b><strong>86</strong></div></div><p class="audit-note">Evidence: 3,821 independently clustered citizen signals from 37 villages. Full source text and language interpretation remain available for audit.</p></dialog>
+    <dialog id="simulatorDialog"><button class="dialog-close" aria-label="Close">×</button><p class="eyebrow teal">POLICY SIMULATOR</p><h2>Optimize an investment scenario</h2><label for="budgetRange">Available budget <output id="budgetOutput">₹500 Cr</output></label><input id="budgetRange" type="range" min="100" max="1000" value="500" step="50" /><div class="scenario-grid"><button class="scenario active" data-focus="water"><span>◒</span><strong>Water first</strong><small>520K beneficiaries</small></button><button class="scenario" data-focus="education"><span>⌂</span><strong>Education first</strong><small>310K beneficiaries</small></button><button class="scenario" data-focus="roads"><span>⌁</span><strong>Roads first</strong><small>280K beneficiaries</small></button></div><div class="dialog-result"><span>RECOMMENDED MIX</span><strong id="resultMix">Water + Education</strong><p id="resultText">Reach an estimated 830,000 people with an impact score of 89/100.</p></div><button class="dark-button dialog-action">Apply scenario <span>→</span></button></dialog>
+    <dialog id="signalDialog" class="signal-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <p class="eyebrow teal">CITIZEN SIGNAL</p>
+      <h2>Share what needs attention</h2>
+      <p class="dialog-intro">Your report is queued for language processing, location matching and review. Do not include personal contact details.</p>
+      <form id="signalForm" class="signal-form">
+        <label for="signalText">What is happening?<span aria-hidden="true">*</span></label>
+        <textarea id="signalText" name="raw_text" rows="5" minlength="10" maxlength="4000" required placeholder="For example: The handpump in our village has not worked for two weeks."></textarea>
+        <div class="form-grid">
+          <label for="signalLocation">Location or district<input id="signalLocation" name="location_hint" type="text" maxlength="250" placeholder="Village, district, state" /></label>
+          <label for="signalLanguage">Language<select id="signalLanguage" name="language"><option value="">Detect automatically</option><option value="hi">Hindi</option><option value="en">English</option><option value="bn">Bengali</option><option value="ta">Tamil</option><option value="te">Telugu</option></select></label>
+        </div>
+        <p class="form-status" id="signalFormStatus" role="status" aria-live="polite"></p>
+        <button class="dark-button dialog-action" id="submitSignal" type="submit">Submit signal <span>→</span></button>
+      </form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

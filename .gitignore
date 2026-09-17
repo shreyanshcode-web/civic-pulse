@@ -1,0 +1,6 @@
+# Local backend and mobile development artifacts
+backend/*.db
+mobile/node_modules/
+mobile/.expo/
+mobile/.env
+npm-debug.log*
