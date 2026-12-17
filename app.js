@@ -123,6 +123,7 @@ const MAP_FALLBACK_POSITIONS = [
   { x: 55, y: 48 }
 ];
 
+const RENDER_PRODUCTION_API_URL = "https://civic-pulse-api.onrender.com/api/v1";
 const apiMeta = $('meta[name="civicpulse-api-base"]');
 
 function normaliseBase(value) {
@@ -131,18 +132,40 @@ function normaliseBase(value) {
 
 function getApiCandidates() {
   const queryBase = new URLSearchParams(window.location.search).get("apiBase");
-  const configuredBase = normaliseBase(queryBase || (apiMeta && apiMeta.content) || "/api/v1");
+  let storedBase = "";
+  try {
+    storedBase = window.localStorage.getItem("civicpulse_api_url") || "";
+  } catch {
+    storedBase = "";
+  }
+  const globalBase = window.CIVICPULSE_API_URL || window.PLE_API_URL || "";
+  const metaBase = apiMeta && apiMeta.content ? apiMeta.content : "";
+  const explicitBase = normaliseBase(queryBase || globalBase || storedBase);
+  const configuredBase = normaliseBase(explicitBase || metaBase || "/api/v1");
   const candidates = [];
-  const isAbsolute = /^https?:\/\//i.test(configuredBase);
 
-  if (isAbsolute) {
+  if (/^https?:\/\//i.test(configuredBase)) {
+    candidates.push(configuredBase);
+    return [...new Set(candidates)];
+  }
+
+  const hostname = window.location.hostname || "";
+  const isLocalHost =
+    window.location.protocol === "file:" ||
+    hostname === "localhost" ||
+    hostname === "127.0.0.1";
+
+  if (isLocalHost) {
+    if (window.location.protocol === "file:" || (window.location.port && window.location.port !== "8000")) {
+      const host = hostname || "127.0.0.1";
+      const scheme = window.location.protocol === "https:" ? "https:" : "http:";
+      candidates.push(normaliseBase(scheme + "//" + host + ":8000" + (configuredBase.startsWith("/") ? configuredBase : "/" + configuredBase)));
+    }
+    candidates.push(configuredBase);
+  } else if (hostname.endsWith(".onrender.com")) {
     candidates.push(configuredBase);
   } else {
-    if (window.location.protocol === "file:" || window.location.port === "3000") {
-      const hostname = window.location.hostname || "127.0.0.1";
-      const scheme = window.location.protocol === "https:" ? "https:" : "http:";
-      candidates.push(normaliseBase(scheme + "//" + hostname + ":8000" + (configuredBase.startsWith("/") ? configuredBase : "/" + configuredBase)));
-    }
+    candidates.push(RENDER_PRODUCTION_API_URL);
     candidates.push(configuredBase);
   }
 

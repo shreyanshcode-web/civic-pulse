@@ -149,3 +149,8 @@ The backend image includes `alembic.ini` and the migration history, so the same 
 Terminate TLS at an ingress or load balancer, restrict network access to data services, and back up PostgreSQL and object storage.
 
 Queue depth is the primary worker-scaling signal; API request rate and latency are the API-scaling signals. Preserve the score snapshots, processing metadata, and dataset provenance when moving from synthetic data to approved datasets.
+
+## Project files
+
+- [docker-compose.yml](docker-compose.yml)
+- [backend](backend)

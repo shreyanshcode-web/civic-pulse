@@ -1,6 +1,30 @@
 # Local backend and mobile development artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.db
+*.sqlite
+*.sqlite3
 backend/*.db
+backend/.pytest_cache/
+.pytest_cache/
+.env
+.env.*
+!.env.example
+
+# Mobile & Node
+node_modules/
 mobile/node_modules/
 mobile/.expo/
 mobile/.env
+mobile/.env.*
+!mobile/.env.example
+dist/
 npm-debug.log*
+
+# Scratch / temporary directories
+temp_*/
+scratch/
+notebook*/
+.civicpulse-models/

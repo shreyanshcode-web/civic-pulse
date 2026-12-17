@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib
 import logging
+import os
 import time
 import uuid
 from collections.abc import AsyncIterator
@@ -78,14 +79,20 @@ def create_app() -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-        if settings.auto_create_schema:
-            Base.metadata.create_all(bind=engine)
-        if settings.data_mode == "synthetic":
-            with SessionLocal() as session:
-                seeded = seed_synthetic_data(session)
-            logger.info(
-                "synthetic data check completed",
-                extra={"event": "synthetic_seeded", "seed_data_created": seeded},
+        try:
+            if settings.auto_create_schema:
+                Base.metadata.create_all(bind=engine)
+            if settings.data_mode == "synthetic":
+                with SessionLocal() as session:
+                    seeded = seed_synthetic_data(session)
+                logger.info(
+                    "synthetic data check completed",
+                    extra={"event": "synthetic_seeded", "seed_data_created": seeded},
+                )
+        except Exception as exc:
+            logger.warning(
+                "database startup initialization skipped",
+                extra={"event": "startup_db_warning", "error": str(exc)},
             )
         logger.info(
             "application started",
@@ -105,10 +112,24 @@ def create_app() -> FastAPI:
     )
     app.state.settings = settings
 
+    cors_origins = list(settings.cors_origins)
+    for extra in (
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
+        os.getenv("FRONTEND_URL", ""),
+        *os.getenv("ALLOWED_ORIGINS", "").split(","),
+    ):
+        cleaned = extra.strip().rstrip("/")
+        if cleaned and cleaned not in cors_origins:
+            cors_origins.append(cleaned)
+
     app.add_middleware(
         CORSMiddleware,
-        allow_origins=settings.cors_origins,
-        allow_credentials="*" not in settings.cors_origins,
+        allow_origins=cors_origins,
+        allow_origin_regex=r"https://.*\.vercel\.app",
+        allow_credentials="*" not in cors_origins,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
         allow_headers=["Authorization", "Content-Type", "X-Request-ID"],
         expose_headers=["X-Request-ID"],
