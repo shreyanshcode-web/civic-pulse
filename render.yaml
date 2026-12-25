@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: civic-pulse-api
+    name: civic-pulse-shreyansh-api
     runtime: python
     rootDir: backend
     plan: free
@@ -11,3 +11,5 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.11.9"
+      - key: FRONTEND_URL
+        value: https://civic-pulse-five-nu.vercel.app

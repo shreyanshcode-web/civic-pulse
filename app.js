@@ -123,7 +123,7 @@ const MAP_FALLBACK_POSITIONS = [
   { x: 55, y: 48 }
 ];
 
-const RENDER_PRODUCTION_API_URL = "https://civic-pulse-api.onrender.com/api/v1";
+const RENDER_PRODUCTION_API_URL = "https://civic-pulse-shreyansh-api.onrender.com/api/v1";
 const apiMeta = $('meta[name="civicpulse-api-base"]');
 
 function normaliseBase(value) {
